@@ -46,6 +46,7 @@
 // 20240504 Added board initialization
 // 20250127 Added 8-in-1 Weather Sensor sample data
 // 20260224 Added High Precision Thermo Hygro Sensor (P/N 7009971) sample data
+// 20261227 Added 9-in-1 sensor support with barometric pressure
 //
 // ToDo: 
 // - 

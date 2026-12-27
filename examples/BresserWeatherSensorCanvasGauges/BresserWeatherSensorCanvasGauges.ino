@@ -59,6 +59,7 @@
 // History:
 // 20251003 Created
 // 20251128 Changed mDNS to work in both WiFi STA and WiFi AP mode
+// 20261227 Added 9-in-1 sensor support with barometric pressure
 //
 // To Do:
 // - Improved page layout

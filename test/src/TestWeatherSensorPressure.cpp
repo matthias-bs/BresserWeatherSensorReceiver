@@ -1,3 +1,6 @@
+// History:
+// 20261227 Added tests for 9-in-1 sensor support with barometric pressure
+
 #include "CppUTest/TestHarness.h"
 #include "WeatherSensorPressure.h"
 

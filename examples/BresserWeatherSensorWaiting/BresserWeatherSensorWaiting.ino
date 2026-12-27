@@ -45,6 +45,7 @@
 // 20240504 Added board initialization
 // 20240507 Added configuration of maximum number of sensors at run time
 // 20250510 Changed hardcoded receive timeout to define
+// 20261227 Added 9-in-1 sensor support with barometric pressure
 //
 // ToDo:
 // -

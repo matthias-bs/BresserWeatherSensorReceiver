@@ -55,6 +55,7 @@
 // 20260224 Removed obsolete variable f_3in1 and related code in decodeBresser6In1Payload()
 //          Fixed High Precision Thermo Hygro Sensor (P/N 7009971) in decodeBresser6In1Payload()
 // 20260306 Added missing 0x prefix for ID in verbose log message
+// 20261227 Added 9-in-1 sensor support with barometric pressure
 //
 // ToDo:
 // -

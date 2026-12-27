@@ -66,6 +66,7 @@
 // 20260510 Fixed HA device identifier collision: multiple sensors of the same type now each
 //          get a unique identifier derived from sensor_id.
 //          Added display_name to sensor_info: HA device name now uses sensor_map name when set.
+// 20261227 Added 9-in-1 sensor support with barometric pressure
 //
 // ToDo:
 // -

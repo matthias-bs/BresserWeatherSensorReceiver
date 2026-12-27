@@ -39,6 +39,7 @@
 // 20240325 Fake missing degree sign with small 'o', print only weather sensor data on LCD
 // 20240504 Added board initialization
 // 20241103 Added logging to SD card
+// 20261227 Added 9-in-1 sensor support with barometric pressure
 //
 // Notes:
 // - The character set does not provide a degrees sign

@@ -53,6 +53,7 @@
 //          Added delay between LED on and SD write to avoid unwanted removal of SD card
 // 20251101 Added M5Stack Core2 support
 // 20251102 Fixed M5Stack Core2 SD card interface config
+// 20261227 Added 9-in-1 sensor support with barometric pressure
 //
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 

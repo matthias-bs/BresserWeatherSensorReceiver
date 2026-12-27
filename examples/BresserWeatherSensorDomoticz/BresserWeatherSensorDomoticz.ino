@@ -79,6 +79,7 @@
 // 20250712 Removed TLS fingerprint option (insecure)
 //          Improved MQTT "offline" status message handling (avoid inadvertent LWT message)
 // 20260221 Unified MQTT topic management using struct, hostname handling, and code style with other sketches
+// 20261227 Added 9-in-1 sensor support with barometric pressure
 //
 // ToDo:
 //

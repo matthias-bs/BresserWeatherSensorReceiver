@@ -1,6 +1,9 @@
 #ifndef WeatherSensorPressure_h
 #define WeatherSensorPressure_h
 
+// History:
+// 20261227 Added 9-in-1 sensor support with barometric pressure
+
 #include <stdint.h>
 
 namespace WeatherSensorReceiver {

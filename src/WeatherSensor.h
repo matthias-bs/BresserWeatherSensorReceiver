@@ -90,6 +90,7 @@
 // 20260221 Improved memory safety
 // 20260430 Added setSensorsCfg() variant with rx_flags and enabled decoders
 // 20261108 Updated to RadioLib 8.0.0
+// 20261227 Added 9-in-1 sensor support with barometric pressure
 //
 // ToDo:
 // -

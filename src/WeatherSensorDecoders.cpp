@@ -816,8 +816,9 @@ DecodeStatus WeatherSensor::decodeBresser7In1Payload(const uint8_t *msg, uint8_t
     }
 
     // Find appropriate slot in sensor data array and update <status>
+    int fallback_slot = findSlot(id_tmp, &status);
     if (slot < 0)
-        slot = findSlot(id_tmp, &status);
+        slot = fallback_slot;
 
     if (status != DECODE_OK)
         return status;

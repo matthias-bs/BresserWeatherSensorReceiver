@@ -166,6 +166,8 @@ String getSensorReadingsBWS()
         readings["ws_temp_c"] = String(weatherSensor.sensor[i].w.temp_c);
       if (weatherSensor.sensor[i].w.humidity_ok)
         readings["ws_humidity"] = String(weatherSensor.sensor[i].w.humidity);
+      if (weatherSensor.sensor[i].w.pressure_ok)
+        readings["ws_pressure_hpa"] = String(weatherSensor.sensor[i].w.pressure_hpa, 1);
       if (weatherSensor.sensor[i].w.wind_ok)
       {
         readings["ws_wind_gust_ms"] = String(weatherSensor.sensor[i].w.wind_gust_meter_sec);

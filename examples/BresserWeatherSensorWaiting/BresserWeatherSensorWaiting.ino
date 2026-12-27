@@ -173,6 +173,10 @@ void loop()
                 else {
                     Serial.printf("Light: [--.-Klux] ");
                 }
+                if (ws.sensor[i].s_type == SENSOR_TYPE_WEATHER8 &&
+                    ws.sensor[i].w.pressure_ok) {
+                    Serial.printf("Pressure: [%6.1fhPa] ", ws.sensor[i].w.pressure_hpa);
+                }
                 #endif
                 Serial.printf("\n");
             }

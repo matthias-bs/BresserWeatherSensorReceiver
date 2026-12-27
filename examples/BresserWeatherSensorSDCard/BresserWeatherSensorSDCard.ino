@@ -199,6 +199,13 @@ String receiveSensorData()
             {
                 log_i("Light: --.-klx");
             }
+            logEntry += ",";
+            if ((ws.sensor[i].s_type == SENSOR_TYPE_WEATHER8) &&
+                ws.sensor[i].w.pressure_ok)
+            {
+                log_i("Pressure: %6.1fhPa", ws.sensor[i].w.pressure_hpa);
+                logEntry += String(ws.sensor[i].w.pressure_hpa, 1);
+            }
             if (ws.sensor[i].s_type == SENSOR_TYPE_WEATHER8)
             {
                 logEntry += ",";
@@ -344,7 +351,7 @@ void setup()
             header += ",UV_idx";
 #endif
 #ifdef BRESSER_7_IN_1
-            header += ",Light_klx,T_globe_C";
+            header += ",Light_klx,Pressure_hPa,T_globe_C";
 #endif
             if (!writeLog(fileName, header))
             {

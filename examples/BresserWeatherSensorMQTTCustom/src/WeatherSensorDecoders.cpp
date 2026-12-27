@@ -63,6 +63,7 @@
 
 #include "WeatherSensorCfg.h"
 #include "WeatherSensor.h"
+#include "WeatherSensorPressure.h"
 
 //
 // Find slot in sensor data array
@@ -271,8 +272,7 @@ DecodeStatus WeatherSensor::decodeBresser5In1Payload(const uint8_t *msg, uint8_t
 
     uint8_t id_tmp = msg[14];
     uint8_t type_tmp = msg[15] & 0x7F;
-    DecodeStatus status;
-
+    DecodeStatus status = DECODE_OK;
     // Find appropriate slot in sensor data array and update <status>
     int slot = findSlot(id_tmp, &status);
 
@@ -746,13 +746,65 @@ DecodeStatus WeatherSensor::decodeBresser7In1Payload(const uint8_t *msg, uint8_t
     int id_tmp = (msgw[2] << 8) | (msgw[3]);
     int s_type = msg[6] >> 4; // raw data, no de-whitening
 
-    DecodeStatus status;
+    if (s_type == SENSOR_TYPE_WEATHER0)
+    {
+        int slot = -1;
+        for (size_t i = 0; i < sensor.size(); ++i)
+        {
+            if ((sensor[i].sensor_id == static_cast<uint32_t>(id_tmp)) &&
+                (sensor[i].s_type == SENSOR_TYPE_WEATHER8) &&
+                (sensor[i].decoder == DECODER_7IN1))
+            {
+                slot = i;
+                break;
+            }
+        }
+
+        if (slot < 0)
+            return DECODE_SKIP;
+
+        if (!WeatherSensorReceiver::detail::updateBresserPressure(true, msgw[14], msgw[15], msgw[16],
+                                                                  sensor[slot].w.pressure_ok,
+                                                                  sensor[slot].w.pressure_hpa))
+        {
+            log_d("Invalid barometric pressure in type-0 frame");
+            return DECODE_SKIP;
+        }
+
+        return DECODE_OK;
+    }
+
+    DecodeStatus status = DECODE_OK;
+    int slot = -1;
+    if (s_type == SENSOR_TYPE_WEATHER8)
+    {
+        for (size_t i = 0; i < sensor.size(); ++i)
+        {
+            if ((sensor[i].sensor_id == static_cast<uint32_t>(id_tmp)) &&
+                (sensor[i].s_type == SENSOR_TYPE_WEATHER8) &&
+                (sensor[i].decoder == DECODER_7IN1))
+            {
+                slot = i;
+                break;
+            }
+        }
+    }
 
     // Find appropriate slot in sensor data array and update <status>
-    int slot = findSlot(id_tmp, &status);
+    if (slot < 0)
+        slot = findSlot(id_tmp, &status);
 
     if (status != DECODE_OK)
         return status;
+
+    if ((s_type == SENSOR_TYPE_WEATHER8) &&
+        ((sensor[slot].sensor_id != static_cast<uint32_t>(id_tmp)) ||
+         (sensor[slot].s_type != SENSOR_TYPE_WEATHER8) ||
+         (sensor[slot].decoder != DECODER_7IN1)))
+    {
+        sensor[slot].w.pressure_ok = false;
+        sensor[slot].w.pressure_hpa = 0.0f;
+    }
 
     int flags = (msgw[15] & 0x0f);
     int battery_low = (flags & 0x06) == 0x06;

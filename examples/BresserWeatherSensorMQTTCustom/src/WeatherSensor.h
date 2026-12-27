@@ -1,7 +1,7 @@
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 // WeatherSensor.h
 //
-// Bresser 5-in-1/6-in-1/7-in-1 868 MHz Weather Sensor Radio Receiver
+// Bresser 5-in-1/6-in-1/7-in-1/8-in-1/9-in-1 868 MHz Weather Sensor Radio Receiver
 // based on CC1101 or SX1276/RFM95W and ESP32/ESP8266
 //
 // https://github.com/matthias-bs/BresserWeatherSensorReceiver
@@ -129,6 +129,7 @@ namespace WeatherSensorReceiver {
 // 11 - HCHO/VCO Sensor                 7-in-1; PN 7009978
 // 12 - Weather Station (3-in-1)        7-in-1; PN 7002530
 // 13 - Weather Station (8-in-1)        7-in-1; PN 7003150
+//    - 9-in-1 Outdoor Sensor           7-in-1; PN 7803520
 #define SENSOR_TYPE_WEATHER0        0 // Weather Station
 #define SENSOR_TYPE_WEATHER1        1 // Weather Station
 #define SENSOR_TYPE_THERMO_HYGRO    2 // Thermo-/Hygro-Sensor
@@ -254,8 +255,10 @@ class WeatherSensor {
             bool     uv_ok = false;           //!< uv radiation o.k. (only 6-in-1)
             bool     wind_ok = false;         //!< wind speed/direction o.k. (only 6-in-1)
             bool     rain_ok = false;         //!< rain gauge level o.k.
+            bool     pressure_ok = false;     //!< barometric pressure o.k. (only 9-in-1)
             float    temp_c = 0.0;            //!< temperature in degC
             float    tglobe_c = 0.0;          //!< globe temperature in degC (only 8-in-1)
+            float    pressure_hpa = 0.0;      //!< barometric pressure in hPa (only 9-in-1)
             float    light_klx = 0.0;         //!< Light KLux (only 7-in-1)
             float    light_lux = 0.0;         //!< Light lux (only 7-in-1)
             float    uv = 0.0;                //!< uv radiation (only 6-in-1 & 7-in-1)

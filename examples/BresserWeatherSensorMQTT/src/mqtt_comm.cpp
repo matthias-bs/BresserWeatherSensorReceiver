@@ -302,6 +302,11 @@ void publishWeatherdata(bool complete, bool retain)
                 jsonSensor["humidity"] = weatherSensor.sensor[i].w.humidity;
                 jsonCombined["ws_humidity"] = weatherSensor.sensor[i].w.humidity;
             }
+            if (weatherSensor.sensor[i].w.pressure_ok)
+            {
+                jsonSensor["pressure_hpa"] = weatherSensor.sensor[i].w.pressure_hpa;
+                jsonCombined["ws_pressure_hpa"] = weatherSensor.sensor[i].w.pressure_hpa;
+            }
             if (weatherSensor.sensor[i].w.wind_ok || complete)
             {
                 jsonSensor["wind_gust"] = weatherSensor.sensor[i].w.wind_gust_meter_sec;
@@ -470,6 +475,10 @@ void haAutoDiscovery(void)
             publishAutoDiscovery(info, "RSSI", sensor_id, "signal_strength", "dBm", topicRssi, "rssi");
             publishAutoDiscovery(info, "Outside Temperature", sensor_id, "temperature", "°C", topicData, "temp_c");
             publishAutoDiscovery(info, "Outside Humidity", sensor_id, "humidity", "%", topicData, "humidity");
+            if (weatherSensor.sensor[i].w.pressure_ok)
+            {
+                publishAutoDiscovery(info, "Barometric Pressure", sensor_id, "pressure", "hPa", topicData, "pressure_hpa");
+            }
             if (weatherSensor.sensor[i].w.tglobe_ok)
             {
                 publishAutoDiscovery(info, "Globe Temperature", sensor_id, "temperature", "°C", topicData, "tglobe_c");

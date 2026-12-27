@@ -8,7 +8,7 @@ Badge is not updated any more!
 [![arduino-library-badge](https://www.ardu-badge.com/badge/BresserWeatherSensorReceiver.svg?)](https://www.ardu-badge.com/BresserWeatherSensorReceiver)
 -->
 
-Bresser 5-in-1/6-in-1/7-in-1 868 MHz Weather Sensor Radio Receiver for Arduino based on [RadioLib](https://github.com/jgromes/RadioLib) using CC1101, SX1276/RFM95W, SX1262 or LR1121
+Bresser 5-in-1/6-in-1/7-in-1/8-in-1/9-in-1 868 MHz Weather Sensor Radio Receiver for Arduino based on [RadioLib](https://github.com/jgromes/RadioLib) using CC1101, SX1276/RFM95W, SX1262 or LR1121
 
 **See the [Wiki](https://github.com/matthias-bs/BresserWeatherSensorReceiver/wiki) for additional information.**
 
@@ -43,6 +43,7 @@ To allow automatic handling of all Bresser weather station variants, the decoder
 | 7003300       | Weather Station | decodeBresser**7In1**Payload()  |
 | 7803300       | Weather Sensor  | decodeBresser**7In1**Payload()  |
 | 7003150       | 8-in-1 Weather Station | decodeBresser**7In1**Payload() **5)** |
+| 7803520       | 9-in-1 Outdoor Sensor | decodeBresser**7In1**Payload() **6)** |
 
 Some guesswork:
 
@@ -62,6 +63,8 @@ Some guesswork:
 **4)** The part number is specific to the actual variant, i.e. some more characters are appended
 
 **5)** The value `tglobe_c` is preliminary, see https://github.com/matthias-bs/BresserWeatherSensorReceiver/issues/220
+
+**6)** The 7803520 9-in-1 Outdoor Sensor sends ordinary type-13 weather frames and periodic type-0 pressure frames. Type-0 frames update the optional `pressure_hpa` measurement and do not affect the completeness of the type-13 weather data.
 
 > [!NOTE]
 > Weather sensors which are using the 6-in-1 protocol are actually transmitting two different kind of messages alternately:

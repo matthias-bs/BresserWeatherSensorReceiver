@@ -230,6 +230,9 @@ void loop()
                 else {
                     Serial.printf("T_globe: [--.-C] ");
                 }
+                if (ws.sensor[i].w.pressure_ok) {
+                    Serial.printf("Pressure: [%6.1fhPa] ", ws.sensor[i].w.pressure_hpa);
+                }
             }
             #endif
             Serial.printf("\n");

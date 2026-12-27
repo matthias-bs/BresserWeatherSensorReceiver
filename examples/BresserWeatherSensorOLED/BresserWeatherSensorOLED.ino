@@ -178,6 +178,12 @@ void loop()
                 display.print(weatherSensor.sensor[i].w.rain_mm);
                 display.println("mm");
             }
+            if ((weatherSensor.sensor[i].s_type == SENSOR_TYPE_WEATHER8) &&
+                weatherSensor.sensor[i].w.pressure_ok)
+            {
+                display.print(weatherSensor.sensor[i].w.pressure_hpa, 1);
+                display.println("hPa");
+            }
             display.display();
         }
     }

@@ -342,6 +342,11 @@ void loop()
             {
                 Serial.printf("Light: [--.-klx] ");
             }
+            if (ws.sensor[i].s_type == SENSOR_TYPE_WEATHER8 &&
+                ws.sensor[i].w.pressure_ok)
+            {
+                Serial.printf("Pressure: [%6.1fhPa] ", ws.sensor[i].w.pressure_hpa);
+            }
 #endif
             Serial.printf("\n");
 
@@ -426,6 +431,20 @@ void loop()
                 }
                 logEntry += ",";
 
+                y += 24;
+                M5.Lcd.setCursor(10, y);
+                if ((ws.sensor[i].s_type == SENSOR_TYPE_WEATHER8) &&
+                    ws.sensor[i].w.pressure_ok)
+                {
+                    M5.Lcd.printf("Pressure: %6.1fhPa", ws.sensor[i].w.pressure_hpa);
+                    logEntry += String(ws.sensor[i].w.pressure_hpa, 1);
+                }
+                else
+                {
+                    M5.Lcd.printf("Pressure: ------hPa");
+                }
+                logEntry += ",";
+
                 M5.Lcd.setTextColor(DARKGREY);
                 y = 195;
                 M5.Lcd.setCursor(10, y);
@@ -469,7 +488,7 @@ void loop()
                 // If file does not exist, create it and add header line
                 if (!SD.exists(fileName))
                 {
-                    String header = "Timestamp,Temperature_C,Humidity_%,WindGust_m/s,WindAvg_m/s,WindDir_deg,Rain_mm";
+                    String header = "Timestamp,Temperature_C,Humidity_%,WindGust_m/s,WindAvg_m/s,WindDir_deg,Rain_mm,Pressure_hPa";
                     if (!writeLog(fileName, header))
                     {
                         log_d("Failed to write log header");

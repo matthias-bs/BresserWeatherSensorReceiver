@@ -334,7 +334,7 @@ void setup()
     time_t timeLog = time(nullptr);
     tm_info = localtime(&timeLog);
     strftime(timestamp, sizeof(timestamp), "%Y-%m-%dT%H:%M:%S", tm_info);
-    String fileName = String('/') + String(FILENAME_PREFIX) + String(timestamp).substring(0, 10) + ".csv";
+    String fileName = String('/') + String(FILENAME_PREFIX) + String(timestamp).substring(0, 10) + "_v2.csv";
 
     if (logEntry.length() != 0)
     {

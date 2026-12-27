@@ -66,6 +66,23 @@
 #include "WeatherSensor.h"
 #include "WeatherSensorPressure.h"
 
+namespace
+{
+void resetPressureIfSensorChanges(WeatherSensor::sensor_t &slot, uint32_t sensor_id,
+                                  uint8_t s_type, uint8_t decoder)
+{
+    if ((slot.s_type == SENSOR_TYPE_WEATHER8) &&
+        (slot.decoder == DECODER_7IN1) &&
+        ((slot.sensor_id != sensor_id) ||
+         (s_type != SENSOR_TYPE_WEATHER8) ||
+         (decoder != DECODER_7IN1)))
+    {
+        slot.w.pressure_ok = false;
+        slot.w.pressure_hpa = 0.0f;
+    }
+}
+}
+
 //
 // Find slot in sensor data array
 //
@@ -280,6 +297,7 @@ DecodeStatus WeatherSensor::decodeBresser5In1Payload(const uint8_t *msg, uint8_t
     if (status != DECODE_OK)
         return status;
 
+    resetPressureIfSensorChanges(sensor[slot], id_tmp, type_tmp, DECODER_5IN1);
     sensor[slot].sensor_id = id_tmp;
     sensor[slot].chan = 0; // for compatibility with other decoders
     sensor[slot].startup = ((msg[15] & 0x80) == 0) ? true : false;
@@ -477,6 +495,7 @@ DecodeStatus WeatherSensor::decodeBresser6In1Payload(const uint8_t *msg, uint8_t
     if (status != DECODE_OK)
         return status;
 
+    resetPressureIfSensorChanges(sensor[slot], id_tmp, type_tmp, DECODER_6IN1);
     if (!sensor[slot].valid)
     {
         // Reset value after if slot is empty
@@ -798,14 +817,7 @@ DecodeStatus WeatherSensor::decodeBresser7In1Payload(const uint8_t *msg, uint8_t
     if (status != DECODE_OK)
         return status;
 
-    if ((s_type == SENSOR_TYPE_WEATHER8) &&
-        ((sensor[slot].sensor_id != static_cast<uint32_t>(id_tmp)) ||
-         (sensor[slot].s_type != SENSOR_TYPE_WEATHER8) ||
-         (sensor[slot].decoder != DECODER_7IN1)))
-    {
-        sensor[slot].w.pressure_ok = false;
-        sensor[slot].w.pressure_hpa = 0.0f;
-    }
+    resetPressureIfSensorChanges(sensor[slot], id_tmp, s_type, DECODER_7IN1);
 
     int flags = (msgw[15] & 0x0f);
     int battery_low = (flags & 0x06) == 0x06;
@@ -982,6 +994,7 @@ DecodeStatus WeatherSensor::decodeBresserLightningPayload(const uint8_t *msg, ui
     if (status != DECODE_OK)
         return status;
 
+    resetPressureIfSensorChanges(sensor[slot], id_tmp, s_type, DECODER_LIGHTNING);
     // Counter encoded as BCD with most significant digit counting up to 15!
     // -> Maximum value: 1599
     uint16_t ctr = (msgw[4] >> 4) * 100 + (msgw[4] & 0xf) * 10 + (msgw[5] >> 4);
@@ -1097,6 +1110,7 @@ DecodeStatus WeatherSensor::decodeBresserLeakagePayload(const uint8_t *msg, uint
     if (status != DECODE_OK)
         return status;
 
+    resetPressureIfSensorChanges(sensor[slot], id_tmp, type_tmp, DECODER_LEAKAGE);
     sensor[slot].sensor_id = id_tmp;
     sensor[slot].s_type = type_tmp;
     sensor[slot].chan = chan_tmp;

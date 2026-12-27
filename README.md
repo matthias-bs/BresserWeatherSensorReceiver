@@ -66,12 +66,14 @@ Some guesswork:
 
 **6)** The 7803520 9-in-1 Outdoor Sensor sends ordinary type-13 weather frames and periodic type-0 pressure frames. Type-0 frames update the optional `pressure_hpa` measurement and do not affect the completeness of the type-13 weather data.
 
+When using the SDCard, MQTTWifiMgr or Domoticz example with sleep enabled, the sketch can log or publish and sleep as soon as the weather frame arrives, before receiving pressure. To obtain pressure, modify the sketch to add a bounded reception window after receiving the type-13 frame and before logging or publishing: keep the slot intact, repeatedly call `getData()` with `flags = 0` and the remaining window time, and stop when the station's `pressure_ok` is set or the deadline expires. `getData()` starts reception and may return on any valid frame, so check the station's pressure after each call; retain the MQTT callback where applicable. Log or publish the weather data even if pressure does not arrive. Choose the window to balance pressure reception against awake time and power consumption, and account for `AWAKE_TIMEOUT` in the MQTT examples. For Domoticz, also select `SENSOR_TYPE_WEATHER8` for the 9-in-1 and configure `DOMO_PRESSURE_IDX`.
+
 > [!NOTE]
 > Weather sensors which are using the 6-in-1 protocol are actually transmitting two different kind of messages alternately:
 > 1. Temperature, Humidity, Wind and Battery status
 > 2. Wind and Rain
 > 
-> All other sensors/protocols are transmitting a single type of message which contains a complete set of data.
+> Other supported sensors/protocols transmit a complete weather data set in one message; the 9-in-1 additionally sends pressure in a separate message.
 >
 > The behavior described above can be observed with [BresserWeatherSensorBasic](examples/BresserWeatherSensorBasic), which just shows each message as it is received by using the function [`getMessage()`](https://matthias-bs.github.io/BresserWeatherSensorReceiver/class_weather_sensor.html#a05fbfc16fb2e13543591cb0b3cd8baaf).
 > 

@@ -783,6 +783,11 @@ DecodeStatus WeatherSensor::decodeBresser7In1Payload(const uint8_t *msg, uint8_t
         if (slot < 0)
             return DECODE_SKIP;
 
+        DecodeStatus filter_status = DECODE_OK;
+        findSlot(id_tmp, &filter_status);
+        if (filter_status != DECODE_OK)
+            return filter_status;
+
         if (!WeatherSensorReceiver::detail::updateBresserPressure(true, msgw[14], msgw[15], msgw[16],
                                                                   sensor[slot].w.pressure_ok,
                                                                   sensor[slot].w.pressure_hpa))

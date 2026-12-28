@@ -76,6 +76,7 @@
 // 20260826 Added ARDUINO_ESP32S3_POWERFEATHER_V2
 // 20261122 Fixed ARDUINO_HELTEC_WIRELESS_STICK_V3 radio definition (SX1262)
 // 20261126 Added pin definitions for Seeed Studio XIAO ESP32C3 with Wio-SX1262
+// 20261227 Added pin definitions for Heltec Wireless Tracker (SX1262)
 //
 // ToDo:
 // -
@@ -175,6 +176,13 @@
 
 // This define is set by selecting "Board: Heltec Wireless Stick(V3)" (SX1262) in the Arduino IDE:
 //#define ARDUINO_HELTEC_WIRELESS_STICK_V3
+
+// This define is set by selecting "Board: Heltec Wireless Tracker" (SX1262, ESP32-S3) in the Arduino IDE.
+// See pin definitions in
+// https://github.com/espressif/arduino-esp32/blob/master/variants/heltec_wireless_tracker/pins_arduino.h
+// and
+// https://github.com/meshtastic/firmware/blob/master/variants/esp32s3/heltec_wireless_tracker/variant.h
+//#define ARDUINO_HELTEC_WIRELESS_TRACKER
 
 // This define is set by selecting "Board: Heltec Vision Master T190" in the Arduino IDE:
 //#define ARDUINO_HELTEC_VISION_MASTER_T190
@@ -309,6 +317,16 @@
     #define PIN_RECEIVER_IRQ  DIO1
     #define PIN_RECEIVER_GPIO BUSY_LoRa
     #define PIN_RECEIVER_RST  RST_LoRa
+
+#elif defined(ARDUINO_HELTEC_WIRELESS_TRACKER)
+    // Heltec Wireless Tracker V1.x
+    #pragma message("ARDUINO_HELTEC_WIRELESS_TRACKER defined; using on-board transceiver")
+    #define USE_SX1262
+    // The board variant defines the SPI pins, but not DIO1, BUSY and RST of the SX1262
+    #define PIN_RECEIVER_CS   SS
+    #define PIN_RECEIVER_IRQ  14
+    #define PIN_RECEIVER_GPIO 13
+    #define PIN_RECEIVER_RST  12
 
 #elif defined(ARDUINO_HELTEC_WIFI_LORA_32_V2)
     #pragma message("ARDUINO_HELTEC_WIFI_LORA_32_V2 defined; using on-board transceiver")

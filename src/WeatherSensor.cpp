@@ -307,7 +307,8 @@ int16_t WeatherSensor::begin(uint8_t max_sensors_default, bool init_filters, int
     radio.setTCXO(RadioLibTCXOVoltage_t::Voltage1V7);
 #endif
 
-#if defined(HELTEC_WIRELESS_STICK_LITE_V3) || defined(ARDUINO_HELTEC_WIFI_LORA_32_V4)
+#if defined(HELTEC_WIRELESS_STICK_LITE_V3) || defined(ARDUINO_HELTEC_WIFI_LORA_32_V4) || \
+    defined(ARDUINO_HELTEC_WIRELESS_TRACKER)
     // RF switch is controlled internally by SX1262 DIO2
     // (SX126X_DIO2_AS_RF_SWITCH in Meshtastic heltec_wsl_v3/variant.h)
     radio.setDio2AsRfSwitch(true);

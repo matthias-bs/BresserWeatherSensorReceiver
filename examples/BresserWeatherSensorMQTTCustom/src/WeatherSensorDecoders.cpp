@@ -766,6 +766,11 @@ DecodeStatus WeatherSensor::decodeBresser7In1Payload(const uint8_t *msg, uint8_t
     int id_tmp = (msgw[2] << 8) | (msgw[3]);
     int s_type = msg[6] >> 4; // raw data, no de-whitening
 
+    DecodeStatus filter_status = DECODE_OK;
+    findSlot(id_tmp, &filter_status);
+    if (filter_status != DECODE_OK)
+        return filter_status;
+
     if (s_type == SENSOR_TYPE_WEATHER0)
     {
         int slot = -1;

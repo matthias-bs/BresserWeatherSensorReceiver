@@ -71,11 +71,11 @@ namespace
 void resetPressureIfSensorChanges(WeatherSensor::sensor_t &slot, uint32_t sensor_id,
                                   uint8_t s_type, uint8_t decoder)
 {
-    if ((slot.s_type == SENSOR_TYPE_WEATHER8) &&
-        (slot.decoder == DECODER_7IN1) &&
-        ((slot.sensor_id != sensor_id) ||
-         (s_type != SENSOR_TYPE_WEATHER8) ||
-         (decoder != DECODER_7IN1)))
+    if ((slot.s_type != SENSOR_TYPE_WEATHER8) ||
+        (slot.decoder != DECODER_7IN1) ||
+        (slot.sensor_id != sensor_id) ||
+        (s_type != SENSOR_TYPE_WEATHER8) ||
+        (decoder != DECODER_7IN1))
     {
         slot.w.pressure_ok = false;
         slot.w.pressure_hpa = 0.0f;
@@ -766,11 +766,6 @@ DecodeStatus WeatherSensor::decodeBresser7In1Payload(const uint8_t *msg, uint8_t
     int id_tmp = (msgw[2] << 8) | (msgw[3]);
     int s_type = msg[6] >> 4; // raw data, no de-whitening
 
-    DecodeStatus filter_status = DECODE_OK;
-    findSlot(id_tmp, &filter_status);
-    if (filter_status != DECODE_OK)
-        return filter_status;
-
     if (s_type == SENSOR_TYPE_WEATHER0)
     {
         int slot = -1;
@@ -787,6 +782,11 @@ DecodeStatus WeatherSensor::decodeBresser7In1Payload(const uint8_t *msg, uint8_t
 
         if (slot < 0)
             return DECODE_SKIP;
+
+        DecodeStatus filter_status = DECODE_OK;
+        findSlot(id_tmp, &filter_status);
+        if (filter_status != DECODE_OK)
+            return filter_status;
 
         if (!WeatherSensorReceiver::detail::updateBresserPressure(true, msgw[14], msgw[15], msgw[16],
                                                                   sensor[slot].w.pressure_ok,
@@ -816,8 +816,9 @@ DecodeStatus WeatherSensor::decodeBresser7In1Payload(const uint8_t *msg, uint8_t
     }
 
     // Find appropriate slot in sensor data array and update <status>
+    int fallback_slot = findSlot(id_tmp, &status);
     if (slot < 0)
-        slot = findSlot(id_tmp, &status);
+        slot = fallback_slot;
 
     if (status != DECODE_OK)
         return status;
@@ -1129,8 +1130,9 @@ DecodeStatus WeatherSensor::decodeBresserLeakagePayload(const uint8_t *msg, uint
 
     log_d("ID: 0x%08X  CH: %d  TYPE: %d  batt_ok: %d  startup: %d, alarm: %d no_alarm: %d",
           (unsigned int)id_tmp, chan_tmp, type_tmp, sensor[slot].battery_ok, sensor[slot].startup ? 1 : 0, alarm ? 1 : 0, no_alarm ? 1 : 0);
-
+#if CORE_DEBUG_LEVEL >= ARDUHAL_LOG_LEVEL_DEBUG
     const int i = slot;
+#endif
     log_d("sensor[%d]: v=%d id=0x%08X t=%d c=%d", i, sensor[i].valid, (unsigned int)sensor[i].sensor_id, sensor[i].s_type, sensor[i].complete);
 
     return DECODE_OK;

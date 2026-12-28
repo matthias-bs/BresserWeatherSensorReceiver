@@ -71,11 +71,11 @@ namespace
 void resetPressureIfSensorChanges(WeatherSensor::sensor_t &slot, uint32_t sensor_id,
                                   uint8_t s_type, uint8_t decoder)
 {
-    if ((slot.s_type == SENSOR_TYPE_WEATHER8) &&
-        (slot.decoder == DECODER_7IN1) &&
-        ((slot.sensor_id != sensor_id) ||
-         (s_type != SENSOR_TYPE_WEATHER8) ||
-         (decoder != DECODER_7IN1)))
+    if ((slot.s_type != SENSOR_TYPE_WEATHER8) ||
+        (slot.decoder != DECODER_7IN1) ||
+        (slot.sensor_id != sensor_id) ||
+        (s_type != SENSOR_TYPE_WEATHER8) ||
+        (decoder != DECODER_7IN1))
     {
         slot.w.pressure_ok = false;
         slot.w.pressure_hpa = 0.0f;

@@ -52,6 +52,7 @@
 // 20240213 Added PM1.0 to Air Quality (Particulate Matter) Sensor decoder
 // 20240716 Fixed output of invalid battery state with 6-in-1 decoder
 // 20250127 Added Globe Thermometer Temperature (8-in-1 Weather Sensor)
+// 20261227 Added 9-in-1 sensor support with barometric pressure
 //
 // ToDo: 
 // - 
@@ -229,6 +230,9 @@ void loop()
                 }
                 else {
                     Serial.printf("T_globe: [--.-C] ");
+                }
+                if (ws.sensor[i].w.pressure_ok) {
+                    Serial.printf("Pressure: [%6.1fhPa] ", ws.sensor[i].w.pressure_hpa);
                 }
             }
             #endif

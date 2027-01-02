@@ -53,6 +53,7 @@
 //          Added delay between LED on and SD write to avoid unwanted removal of SD card
 // 20251101 Added M5Stack Core2 support
 // 20251102 Fixed M5Stack Core2 SD card interface config
+// 20261227 Added 9-in-1 sensor support with barometric pressure
 //
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -199,6 +200,13 @@ String receiveSensorData()
             {
                 log_i("Light: --.-klx");
             }
+            logEntry += ",";
+            if ((ws.sensor[i].s_type == SENSOR_TYPE_WEATHER8) &&
+                ws.sensor[i].w.pressure_ok)
+            {
+                log_i("Pressure: %6.1fhPa", ws.sensor[i].w.pressure_hpa);
+                logEntry += String(ws.sensor[i].w.pressure_hpa, 1);
+            }
             if (ws.sensor[i].s_type == SENSOR_TYPE_WEATHER8)
             {
                 logEntry += ",";
@@ -326,7 +334,7 @@ void setup()
     time_t timeLog = time(nullptr);
     tm_info = localtime(&timeLog);
     strftime(timestamp, sizeof(timestamp), "%Y-%m-%dT%H:%M:%S", tm_info);
-    String fileName = String('/') + String(FILENAME_PREFIX) + String(timestamp).substring(0, 10) + ".csv";
+    String fileName = String('/') + String(FILENAME_PREFIX) + String(timestamp).substring(0, 10) + "_v2.csv";
 
     if (logEntry.length() != 0)
     {
@@ -344,7 +352,7 @@ void setup()
             header += ",UV_idx";
 #endif
 #ifdef BRESSER_7_IN_1
-            header += ",Light_klx,T_globe_C";
+            header += ",Light_klx,Pressure_hPa,T_globe_C";
 #endif
             if (!writeLog(fileName, header))
             {

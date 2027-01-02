@@ -46,6 +46,7 @@
 // 20240507 Added configuration of maximum number of sensors at run time
 // 20250127 Added Globe Thermometer Temperature (8-in-1 Weather Sensor)
 // 20250510 Changed hardcoded receive timeout to define
+// 20261227 Added 9-in-1 sensor support with barometric pressure
 //
 // ToDo:
 // -
@@ -207,6 +208,9 @@ void loop()
                 }
                 else {
                     Serial.printf("T_globe: [--.-C] ");
+                }
+                if (ws.sensor[i].w.pressure_ok) {
+                    Serial.printf("Pressure: [%6.1fhPa] ", ws.sensor[i].w.pressure_hpa);
                 }
             }
 #endif

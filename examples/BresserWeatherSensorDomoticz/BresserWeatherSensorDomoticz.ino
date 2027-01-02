@@ -79,6 +79,7 @@
 // 20250712 Removed TLS fingerprint option (insecure)
 //          Improved MQTT "offline" status message handling (avoid inadvertent LWT message)
 // 20260221 Unified MQTT topic management using struct, hostname handling, and code style with other sketches
+// 20261227 Added 9-in-1 sensor support with barometric pressure
 //
 // ToDo:
 //
@@ -109,6 +110,7 @@
 #define DOMO_RAIN_IDX 878     // IDX of Domoticz virtual rain sensor (hourly)
 #define DOMO_RAIN24H_IDX 879  // IDX of Domoticz virtual rain sensor (24h)
 #define DOMO_TH_IDX 876       // IDX of Domoticz virtual temperature/humidity sensor
+#define DOMO_PRESSURE_IDX 0   // Optional IDX of Domoticz virtual barometer (0 disables)
 #define PAYLOAD_SIZE 256      // maximum MQTT message size
 #define HOSTNAME_SIZE 30      // maximum hostname size
 #define RX_TIMEOUT 60000      // sensor receive timeout [ms]
@@ -400,6 +402,7 @@ void publishWeatherdata(void)
     String domo_payload;
     String domo2_payload;
     String domo3_payload;
+    String domo4_payload;
     int const i = 0;
 
     // ArduinoJson does not allow to set number of decimals for floating point data -
@@ -451,6 +454,16 @@ void publishWeatherdata(void)
         Serial.printf("%s: %s\n", mqttTopics.pubDomo.c_str(), domo3_payload.c_str());
         client.publish(mqttTopics.pubDomo.c_str(), domo3_payload.c_str(), false, 0);
     }
+
+#if DOMO_PRESSURE_IDX > 0
+    if (weatherSensor.sensor[i].w.pressure_ok)
+    {
+        domo4_payload = String("{\"idx\":") + String(DOMO_PRESSURE_IDX) + String(",\"nvalue\":0,\"svalue\":\"") +
+                        String(weatherSensor.sensor[i].w.pressure_hpa, 1) + String(";5\"}");
+        Serial.printf("%s: %s\n", mqttTopics.pubDomo.c_str(), domo4_payload.c_str());
+        client.publish(mqttTopics.pubDomo.c_str(), domo4_payload.c_str(), false, 0);
+    }
+#endif
 }
 
 //

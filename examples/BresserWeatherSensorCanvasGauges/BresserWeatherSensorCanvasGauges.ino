@@ -59,6 +59,7 @@
 // History:
 // 20251003 Created
 // 20251128 Changed mDNS to work in both WiFi STA and WiFi AP mode
+// 20261227 Added 9-in-1 sensor support with barometric pressure
 //
 // To Do:
 // - Improved page layout
@@ -166,6 +167,8 @@ String getSensorReadingsBWS()
         readings["ws_temp_c"] = String(weatherSensor.sensor[i].w.temp_c);
       if (weatherSensor.sensor[i].w.humidity_ok)
         readings["ws_humidity"] = String(weatherSensor.sensor[i].w.humidity);
+      if (weatherSensor.sensor[i].w.pressure_ok)
+        readings["ws_pressure_hpa"] = String(weatherSensor.sensor[i].w.pressure_hpa, 1);
       if (weatherSensor.sensor[i].w.wind_ok)
       {
         readings["ws_wind_gust_ms"] = String(weatherSensor.sensor[i].w.wind_gust_meter_sec);

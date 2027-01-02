@@ -56,6 +56,7 @@
 //          Fixed High Precision Thermo Hygro Sensor (P/N 7009971) in decodeBresser6In1Payload()
 // 20260306 Added missing 0x prefix for ID in verbose log message
 // 20261227 Added 9-in-1 sensor support with barometric pressure
+// 20261229 Fixed battery state in rain messages in decodeBresser6In1Payload()
 //
 // ToDo:
 // -
@@ -504,13 +505,20 @@ DecodeStatus WeatherSensor::decodeBresser6In1Payload(const uint8_t *msg, uint8_t
         sensor[slot].w.uv_ok = false;
         sensor[slot].w.wind_ok = false;
         sensor[slot].w.rain_ok = false;
+
+        // Battery state is still unknown if the slot has not been used by this sensor before
+        if (sensor[slot].sensor_id != id_tmp)
+            sensor[slot].battery_ok = true;
     }
     sensor[slot].sensor_id = id_tmp;
     sensor[slot].s_type = type_tmp;
     sensor[slot].chan = chan_tmp;
     sensor[slot].decoder = DECODER_6IN1;
     sensor[slot].startup = ((msg[6] & 0x8) == 0) ? true : false; // s.a. #1214
-    sensor[slot].battery_ok = (msg[13] >> 1) & 1;                // b[13] & 0x02 is battery_good, s.a. #1993
+
+    // In rain messages, msg[13] is part of the rain counter - keep the last known battery state
+    if ((flags & 1) == 0)
+        sensor[slot].battery_ok = (msg[13] >> 1) & 1; // b[13] & 0x02 is battery_good, s.a. #1993
 
     // temperature, humidity(, uv) - shared with rain counter
     temp_ok = humidity_ok = (flags == 0);

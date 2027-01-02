@@ -5,6 +5,8 @@ var struct_weather_sensor_1_1_weather =
     [ "light_klx", "struct_weather_sensor_1_1_weather.html#a042b16928c1f70aef7959ad9907c60a0", null ],
     [ "light_lux", "struct_weather_sensor_1_1_weather.html#a22385566341d9280c7a0ef13d18e74ee", null ],
     [ "light_ok", "struct_weather_sensor_1_1_weather.html#a05f15236075cc6e7ddadddccbc748456", null ],
+    [ "pressure_hpa", "struct_weather_sensor_1_1_weather.html#a06be1105ee11f534eceaec4b45a7c734", null ],
+    [ "pressure_ok", "struct_weather_sensor_1_1_weather.html#af7af1e94f3e8d3b9d4a54b47fefab7b8", null ],
     [ "rain_mm", "struct_weather_sensor_1_1_weather.html#abdf1192fe5832df7fd58bd6a2bae5f89", null ],
     [ "rain_ok", "struct_weather_sensor_1_1_weather.html#af1d64d0082a746f487b71134dc6eb186", null ],
     [ "temp_c", "struct_weather_sensor_1_1_weather.html#a34f8c565f99fab4c868f58aa60baf215", null ],
